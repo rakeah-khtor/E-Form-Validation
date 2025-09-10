@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";  
 
 function NoDousForm() {
   const [formData, setFormData] = useState({
@@ -17,6 +19,7 @@ function NoDousForm() {
   });
 
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false); 
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,12 +36,18 @@ function NoDousForm() {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-
-  const handleSubmit = (e) => {
+const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      console.log("Form Data:", formData);
-      alert("Form submitted successfully!");
+      setLoading(true);
+
+      setTimeout(() => {
+        console.log("Form Data:", formData);
+        toast.success("Form submitted successfully! "); 
+        setLoading(false); 
+      }, 1000);
+    } else {
+      toast.error("Please fill all required fields "); 
     }
   };
 
@@ -212,14 +221,20 @@ function NoDousForm() {
         </div>
 
         <div className="mt-6">
-          <button
+            <button
             type="submit"
-            className="bg-[#365F9F] text-white px-4 py-2 rounded-sm"
+            disabled={loading}
+            className={`px-4 py-2 rounded-md text-white ${
+              loading
+                ? "bg-gray-400 cursor-not-allowed"
+                : "bg-[#365F9F] hover:bg-[#2c4d80]"
+            }`}
           >
-            Submit
+            {loading ? "Submit" : "Submit"}
           </button>
         </div>
       </form>
+       <ToastContainer position="top-center" autoClose={2000} />
     </div>
   );
 }

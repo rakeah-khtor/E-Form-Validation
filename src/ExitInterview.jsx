@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function ExitInterview() {
   const [formData, setFormData] = useState({
@@ -48,12 +50,22 @@ function ExitInterview() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
 
+  //   if (validate()) {
+  //     console.log("Form Data:", formData);
+  //     alert("Form submitted successfully!");
+  //   }
+  // };
+
+   const handleSubmit = (e) => {
+    e.preventDefault();
     if (validate()) {
       console.log("Form Data:", formData);
-      alert("Form submitted successfully!");
+      toast.success(" Form submitted successfully!");
+    } else {
+      toast.error(" Please fill all required fields!");
     }
   };
 
@@ -530,6 +542,7 @@ function ExitInterview() {
           </button>
         </div>
       </form>
+        <ToastContainer position="top-center" />
     </div>
   );
 }
